@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison Gifts — Custom Gifts, Corporate Gifts &amp; Souvenirs | Jakarta, Indonesia</title>
+<meta name="description" content="Maison Gifts creates premium custom gifts in Indonesia — corporate gifts Jakarta, souvenir Indonesia, premium hampers, event merchandise, and branded merchandise. Thoughtful Gifts. Custom Solutions. Lasting Impact.">
+<meta name="keywords" content="custom gifts Indonesia, corporate gifts Jakarta, souvenir Indonesia, custom merchandise Jakarta, premium hampers Indonesia, event merchandise Indonesia, personalized gifts Jakarta, corporate souvenirs, custom gift boxes, branded merchandise Indonesia">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap');
+
+:root {
+  /* Maison Gifts palette — navy / burgundy / cream / grey */
+  --navy:         #1A2740;   /* deep navy — dark sections */
+  --navy-900:     #121C30;   /* darker navy — footer, accents */
+  --navy-ink:     #1E2738;   /* primary text */
+  --burgundy:     #7A2A38;   /* deep burgundy — accent + primary CTA */
+  --burgundy-deep:#5E1E2A;   /* burgundy hover */
+  --burgundy-soft:#B26A75;   /* lighter burgundy — accents on dark */
+  --cream:        #F6F1E6;   /* canvas */
+  --cream-deep:   #EFE9DA;   /* secondary surface */
+  --ivory:        #FCFAF4;   /* elevated cards */
+  --white:        #FFFFFF;
+  --grey:         #8C887E;   /* soft warm grey — tertiary text */
+  --grey-line:    #E4DDCD;   /* warm hairline borders */
+  --text-2:       #56544E;   /* secondary body text */
+
+  --shadow-whisper: rgba(26, 39, 64, 0.07) 0px 6px 28px;
+  --shadow-lift:    rgba(26, 39, 64, 0.14) 0px 16px 44px;
+
+  --radius-xs: 4px; --radius-sm: 8px; --radius-md: 12px;
+  --radius-lg: 16px; --radius-xl: 24px; --radius-2xl: 32px; --radius-full: 9999px;
+
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px;
+  --space-6:24px; --space-8:32px; --space-10:40px; --space-12:48px; --space-16:64px;
+  --space-20:80px; --space-24:96px; --space-32:128px;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans:    'Jost', system-ui, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--cream);
+  color: var(--navy-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+i[data-lucide] { flex-shrink: 0; }
+i[data-lucide] svg { width: 100%; height: 100%; }
+::selection { background: var(--burgundy); color: var(--cream); }
+
+input::placeholder, textarea::placeholder { color: var(--grey); opacity: 1; }
+select:invalid { color: var(--grey); }
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 1000px) {
+  .mg-hero-grid, .mg-about-grid, .mg-corp-grid, .mg-contact-grid { grid-template-columns: 1fr !important; gap: var(--space-12) !important; }
+  .mg-cat-grid, .mg-coll-grid, .mg-why-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .mg-proc-grid { grid-template-columns: repeat(2, 1fr) !important; row-gap: 40px; }
+  .mg-proc-line { display: none !important; }
+  .mg-foot-grid { grid-template-columns: 1fr 1fr !important; gap: var(--space-10) !important; }
+  .mg-desktop-nav, .mg-desktop-actions { display: none !important; }
+  .mg-mobile-trigger { display: flex !important; }
+  .mg-hero-grid { padding-top: 120px !important; }
+  .mg-about-grid { direction: ltr; }
+  .mg-about-grid > *:first-child { max-width: 460px; }
+}
+@media (max-width: 600px) {
+  :root { --space-32: 76px; --space-24: 60px; --space-20: 56px; --space-16: 48px; }
+  .mg-cat-grid, .mg-coll-grid, .mg-why-grid, .mg-proc-grid { grid-template-columns: 1fr !important; }
+  .mg-foot-grid { grid-template-columns: 1fr !important; }
+  .mg-trust { grid-template-columns: 1fr 1fr !important; row-gap: 26px; }
+  .mg-trust > div { border-left: none !important; padding-left: 0 !important; }
+  .mg-step-label { display: none !important; }
+  .mg-form-grid { grid-template-columns: 1fr !important; }
+  .mg-review-grid { grid-template-columns: 1fr !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition-duration: 0.001ms !important; }
+}
+</style>
+</head>
+<body style="font-family: &quot;Cormorant Garamond&quot;">
+<div id="root"></div>
+
+<!-- Inline-SVG icon painter — React-safe (fills <i data-lucide> innerHTML, never replaces the node) -->
+<script>
+(function () {
+  const I = {
+    'arrow-right': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+    'arrow-left': '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+    'arrow-up-right': '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
+    'image': '<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+    'check': '<path d="M20 6 9 17l-5-5"/>',
+    'sparkles': '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .962 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.582a.5.5 0 0 1 0 .962L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.962 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>',
+    'gift': '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>',
+    'landmark': '<line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/>',
+    'megaphone': '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+    'heart-handshake': '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="m12 5 1.5 1.5"/>',
+    'package': '<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/>',
+    'box': '<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+    'sliders-horizontal': '<line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>',
+    'gem': '<path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/>',
+    'building-2': '<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>',
+    'message-circle': '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+    'mail': '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+    'instagram': '<rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>',
+    'map-pin': '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+    'send': '<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/>',
+    'menu': '<line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>',
+    'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  };
+  function paint() {
+    document.querySelectorAll('i[data-lucide]').forEach(function (el) {
+      if (el.firstChild) return; // already painted
+      const inner = I[el.getAttribute('data-lucide')];
+      if (!inner) return;
+      el.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">' + inner + '</svg>';
+    });
+  }
+  let queued = false;
+  function schedule() {
+    if (queued) return; queued = true;
+    requestAnimationFrame(function () { queued = false; paint(); });
+  }
+  window.paintIcons = paint;
+  new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true });
+  paint();
+})();
+</script>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="maison/content.jsx"></script>
+<script type="text/babel" src="maison/Header.jsx"></script>
+<script type="text/babel" src="maison/Hero.jsx"></script>
+<script type="text/babel" src="maison/Sections.jsx"></script>
+<script type="text/babel" src="maison/Showcase.jsx"></script>
+<script type="text/babel" src="maison/Contact.jsx"></script>
+
+<script type="text/babel" data-presets="react">
+const App = () => {
+  const [lang, setLangState] = React.useState(() => localStorage.getItem('mg-lang') || 'en');
+  const setLang = (l) => { setLangState(l); localStorage.setItem('mg-lang', l); document.documentElement.lang = l; };
+
+  React.useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+  React.useEffect(() => { if (window.paintIcons) window.paintIcons(); });
+
+  return (
+    <LangContext.Provider value={{ lang, setLang }}>
+      <Header />
+      <main>
+        <Hero />
+        <About />
+        <Categories />
+        <WhyChoose />
+        <Corporate />
+        <Process />
+        <Collections />
+        <CtaBand />
+        <Contact />
+      </main>
+      <Footer />
+    </LangContext.Provider>
+  );
+};
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
